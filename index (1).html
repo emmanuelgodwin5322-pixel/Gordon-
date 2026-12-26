@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>GORDON AI — Football Predictions</title>
+<style>
+:root{--gold:#d8ad45;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:20px 5%;border-bottom:1px solid #302719;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--gold)}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#eee}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid #5b4824;background:#17130b;color:var(--gold);padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:28px 5% 60px}.hero{padding:28px;border:1px solid #4a3a1e;border-radius:18px;background:linear-gradient(120deg,#211a0d,#101010 65%);margin-bottom:22px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 10px}.gold{color:var(--gold)}p{color:#c5c0b5}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid #302a1e;border-radius:14px;padding:18px}.card h3{margin:0 0 8px}.price{font-size:28px;color:var(--gold);font-weight:900}
+label{display:block;color:#ddd;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #51452e;background:#090909;color:white}
+.market{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #302a1e;padding:10px 0}.tag{color:var(--gold);font-size:12px}
+section{margin-top:26px}.hidden{display:none}.notice{font-size:13px;color:#bdb5a4;background:#17140e;border-left:3px solid var(--gold);padding:12px;border-radius:6px}
+footer{border-top:1px solid #302719;padding:22px 5%;text-align:center;color:#8d877c;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">GORDON AI<small>FOOTBALL INSIGHT PLATFORM</small></div><nav><button class="active" data-tab="home">Home</button><button data-tab="predictions">Predictions</button><button data-tab="membership">Membership</button><button data-tab="account">Register / Login</button></nav></header>
+<main>
+<div id="home">
+<div class="hero"><div class="tag">SMART FOOTBALL ANALYSIS</div><h1>Make informed picks.<br><span class="gold">Know the numbers.</span></h1><p>Football match insights, prediction markets and membership access — in one place.</p><button class="primary" onclick="show('predictions')">Explore predictions</button></div>
+<div class="stats"><div class="card"><div class="tag">MEMBERSHIP</div><h2>Free + VIP</h2><p>Choose the access level that suits you.</p></div><div class="card"><div class="tag">VIP PLAN</div><div class="price">₦5,000</div><p>Per month. Renew monthly.</p></div><div class="card"><div class="tag">PREDICTION MARKETS</div><h2>12 categories</h2><p>Goals, corners, cards, shots and more.</p></div></div>
+<div class="notice">Important: Predictions are estimates, not guarantees. GORDON AI does not promise 80% accuracy. Results must be tracked transparently over time.</div>
+</div>
+<div id="predictions" class="hidden"><h1>Prediction <span class="gold">Markets</span></h1><p>Choose from the football markets planned for GORDON AI.</p><div class="grid" id="markets"></div><div class="notice">Demo preview: live fixtures, real statistical models and verified predictions are not connected yet.</div></div>
+<div id="membership" class="hidden"><h1>Choose your <span class="gold">membership</span></h1><div class="grid"><div class="card"><h3>FREE</h3><div class="price">₦0</div><p>Basic access and selected match insights.</p><button onclick="show('account')">Register free</button></div><div class="card"><h3>VIP</h3><div class="price">₦5,000 <small style="font-size:13px">/ month</small></div><p>Planned premium prediction access and expanded markets.</p><button class="primary" onclick="show('account')">Join VIP</button></div></div><div class="notice">Payments are not enabled in this preview. Do not send money until the official checkout and automatic verification are connected.</div></div>
+<div id="account" class="hidden"><h1>Member <span class="gold">account</span></h1><div class="card"><p>Preview registration form</p><label>Full name</label><input id="name" placeholder="Enter your name"><label>Email address</label><input id="email" type="email" placeholder="you@example.com"><label>Password</label><input id="password" type="password" placeholder="Create a password"><label>Membership</label><select id="plan"><option>Free</option><option>VIP — ₦5,000/month</option></select><p><button class="primary" onclick="alert('This is a design preview. Member registration will work after the secure backend is connected.')">Continue</button></p><div class="notice">Account creation is not active yet. This form does not save your details.</div></div></div>
+</main><footer>© 2026 GORDON AI · Football analysis, not guaranteed outcomes.</footer>
+<script>
+const markets=['Match result (1X2)','Over / Under goals','Both teams to score','Correct score','Half-time / Full-time','Corners','Yellow / Red cards','Shots on target','Total shots','Team goals','Double chance','First-half markets'];
+document.getElementById('markets').innerHTML=markets.map((m,i)=>`<div class="card"><div class="tag">MARKET ${String(i+1).padStart(2,'0')}</div><h3>${m}</h3><p>Prediction category planned for the platform.</p></div>`).join('');
+function show(tab){document.querySelectorAll('main>div').forEach(x=>x.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+</script></body></html>
